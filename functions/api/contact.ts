@@ -20,6 +20,8 @@
  * one JSON response carrying `API_HEADERS`. Tests: test/contact.test.ts.
  */
 
+import { CONTACT_INBOX, CONTACT_LIMITS } from "../../src/config/contact.ts";
+
 interface Env {
 	CLOUDFLARE_API_TOKEN?: string;
 	CLOUDFLARE_ACCOUNT_ID?: string;
@@ -38,17 +40,8 @@ interface ContactPayload {
 	website?: unknown;
 }
 
-/** Lengths are JS string lengths (UTF-16 code units), matching the form's `maxlength`. */
-const LIMITS = {
-	name: 100,
-	/** RFC 5321 path limit; keep in step with the email input's `maxlength`. */
-	email: 254,
-	subject: 150,
-	messageMin: 10,
-	messageMax: 4000,
-	/** Cloudflare's documented maximum Turnstile token length. */
-	captchaToken: 2048,
-} as const;
+/** Per-field length caps, shared with the form's `maxlength` / `minlength`. */
+const LIMITS = CONTACT_LIMITS;
 
 /**
  * Byte budget for the raw request body, enforced before JSON parsing. A full
@@ -69,8 +62,8 @@ const SEND_TIMEOUT_MS = 10_000;
 
 /** Sender must be on a verified Email Sending domain; overridable per environment. */
 const DEFAULT_FROM = "contact@simonrook.com";
-/** Destination inbox — keep in step with CONTACT_EMAIL in src/config/site.ts. */
-const DEFAULT_TO = "hello@simonrook.com";
+/** Destination inbox, shared with the Contact page's no-form fallback; overridable per environment. */
+const DEFAULT_TO = CONTACT_INBOX;
 
 /**
  * `public/_headers` covers static assets only — Pages never applies it to

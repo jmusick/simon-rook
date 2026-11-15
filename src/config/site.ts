@@ -157,17 +157,3 @@ export const PERSON_SCHEMA = {
 
 /** A reference to PERSON_SCHEMA for use elsewhere (a book's `author`, etc.). */
 export const PERSON_REF = { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME };
-
-/**
- * The inbox contact-form mail is delivered to.
- *
- * No longer published on the site: the Contact page routes everything through
- * the form, and shows this address only as a fallback when the form can't be
- * rendered (no Turnstile key configured). Keep it in step with CONTACT_TO_EMAIL
- * in the Function's environment — that's what actually addresses the mail.
- *
- * This mailbox is live. Keep it on the simonrook.com domain — don't substitute
- * a personal address, which would break the author-identity separation recorded
- * in the private vault. See the vault notes referenced in AGENTS.md.
- */
-export const CONTACT_EMAIL = "hello@simonrook.com";

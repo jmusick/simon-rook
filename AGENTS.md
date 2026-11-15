@@ -74,6 +74,8 @@ say so rather than fabricating.
   `socialImage`. Adding a title is appending a `Book` and dropping its cover in
   `src/assets/` — no new pages.
 - `functions/api/contact.ts` — the only server-side code (see below).
+- `src/config/contact.ts` — the contact field limits and inbox address,
+  imported by both the Contact page and the Function. Plain constants only.
 - `src/env.d.ts` — ambient types for `PUBLIC_*` env vars and `window.turnstile`.
 - `public/_headers` — Cloudflare Pages response headers (CSP etc.).
 - `docs/audits/` — dated audit reports; findings are tracked as GitHub issues.
@@ -174,7 +176,8 @@ only a generic message, but one `curl` diagnoses it.
   (`MAX_BODY_BYTES`) counted on the streamed bytes before JSON parsing, not
   just Content-Length (413); a JSON-object-of-strings shape check (400);
   honeypot field `website` (returns 200 and discards); per-field length caps
-  (`LIMITS`; email 254, token 2048, matched by the form's `maxlength`); email
+  (`CONTACT_LIMITS` in `src/config/contact.ts`; email 254, token 2048), which
+  the form also renders as its `maxlength` / `minlength`; email
   format check; CRLF stripping on header values; no CORS. All of them run
   before Siteverify, so rejected requests cost no upstream calls. No rate
   limiting by design. Add a WAF rule on `/api/contact` if needed.

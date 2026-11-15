@@ -3,11 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import {
 	ACTIVE_SOCIALS,
-	CONTACT_EMAIL,
 	SITE_NAME,
 	SITE_URL,
 	TURNSTILE_SITE_KEY,
 } from "../config/site";
+import { CONTACT_INBOX, CONTACT_LIMITS } from "../config/contact";
 
 const canonicalUrl = `${SITE_URL}/contact/`;
 const description = `Contact ${SITE_NAME} — reader mail, press, and rights enquiries.`;
@@ -61,7 +61,7 @@ const functionUnavailable = import.meta.env.DEV;
 			*/}
 			{!turnstileSiteKey && (
 				<p class="panel" style="font-size: var(--text-body-lg);">
-					<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+					<a href={`mailto:${CONTACT_INBOX}`}>{CONTACT_INBOX}</a>
 				</p>
 			)}
 
@@ -70,23 +70,23 @@ const functionUnavailable = import.meta.env.DEV;
 					<form class="contact-form panel" id="contact-form" novalidate>
 						<div class="field">
 							<label for="cf-name">Name</label>
-							<input id="cf-name" name="name" type="text" maxlength="100" required autocomplete="name" />
+							<input id="cf-name" name="name" type="text" maxlength={CONTACT_LIMITS.name} required autocomplete="name" />
 						</div>
 
 						<div class="field">
 							<label for="cf-email">Email</label>
-							<input id="cf-email" name="email" type="email" maxlength="254" required autocomplete="email" />
+							<input id="cf-email" name="email" type="email" maxlength={CONTACT_LIMITS.email} required autocomplete="email" />
 							<span class="field-hint">So a reply can reach you. Nothing else is done with it.</span>
 						</div>
 
 						<div class="field">
 							<label for="cf-subject">Subject <span class="optional">optional</span></label>
-							<input id="cf-subject" name="subject" type="text" maxlength="150" />
+							<input id="cf-subject" name="subject" type="text" maxlength={CONTACT_LIMITS.subject} />
 						</div>
 
 						<div class="field">
 							<label for="cf-message">Message</label>
-							<textarea id="cf-message" name="message" rows="8" minlength="10" maxlength="4000" required
+							<textarea id="cf-message" name="message" rows="8" minlength={CONTACT_LIMITS.messageMin} maxlength={CONTACT_LIMITS.messageMax} required
 							></textarea>
 						</div>
 

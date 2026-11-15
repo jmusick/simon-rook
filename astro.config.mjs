@@ -61,7 +61,7 @@ const PAGE_SOURCES = {
 		READER_NOTE,
 		...SHARED,
 	],
-	'/contact/': ['src/pages/contact.astro', ...SHARED],
+	'/contact/': ['src/pages/contact.astro', 'src/config/contact.ts', ...SHARED],
 	'/privacy-policy/': ['src/pages/privacy-policy.astro', ...SHARED],
 };
 /** @param {string} pathname */
