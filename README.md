@@ -28,9 +28,10 @@ Functions, so submissions 404 there.
 The Cloudflare Pages project `simonrook` is connected to this repository with
 automatic deployments from `main`, so **pushing to `main` deploys**. There is no
 manual step, and `npx wrangler pages deploy dist` is only a fallback for
-publishing a local build. `main` has no branch protection or required checks
-yet ([#5](https://github.com/jmusick/simon-rook/issues/5)), so check
-`npm run build` before pushing.
+publishing a local build. The `main` ruleset requires the `CI gate` check (see
+[Releases and dependencies](#releases-and-dependencies)), but admins can bypass
+it for release commits, so check `npm run build` before pushing straight to
+`main`.
 
 Production configuration is split between committed plaintext configuration and
 dashboard secrets:
@@ -100,7 +101,7 @@ The version in `package.json` is shown in the site footer. A release is a single
 commit titled `vX.Y.Z - <summary>` with an annotated `vX.Y.Z` tag; merging to
 `main` deploys it.
 
-`npm audit` is clean as of v1.5.1 (Astro 7.3.8). Dependabot alerts and security
+`npm audit` is kept at zero advisories, and CI fails on any. Dependabot alerts and security
 updates, CodeQL code scanning, secret scanning and push protection are
 enabled. Upgrade deliberately rather than with
 `npm audit fix --force`, and review any new dependency's install scripts —

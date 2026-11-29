@@ -1,9 +1,12 @@
 # Copy this file to .dev.vars for local Pages Functions development
 # (`npx wrangler pages dev dist`). Do not commit .dev.vars — it is gitignored.
 #
-# The same names must be set as encrypted variables in the Cloudflare dashboard
-# under Workers & Pages -> the Pages project -> Settings -> Variables, or via
-# `npx wrangler pages secret put <NAME>`.
+# In production these come from two places (see README "Deploy"): the two
+# secrets, CLOUDFLARE_API_TOKEN and TURNSTILE_SECRET_KEY, are Pages secrets
+# (dashboard or `npx wrangler pages secret put <NAME>`); CLOUDFLARE_ACCOUNT_ID
+# is plaintext in wrangler.toml [vars], because Cloudflare ignores dashboard
+# plaintext variables when the project has a wrangler.toml. The two addresses
+# are optional there; the Function's compiled-in defaults are the live ones.
 
 # Cloudflare Email Sending. The token needs the "Email Sending: Edit"
 # permission, scoped to this account. Account ID is visible in the dashboard URL.

@@ -9,9 +9,10 @@ import stoicMindSocial from "../assets/stoic-mind-og.png";
  * title, subtitle, retailer links, or structure in components.
  *
  * Facts below are taken from the book project at
- * `C:\Users\JD\Projects\Simon Rook\<title>\` — the outline, the canonical
- * manuscript, and the vault note. Keep them in sync with that source rather
- * than editing them here to taste.
+ * `C:\Users\JD\projects\simon-rook\<book-slug>\` — the outline and author
+ * brief in `planning\`, and the canonical manuscript in `manuscript\` (see
+ * AGENTS.md). Keep them in sync with that source rather than editing them
+ * here to taste.
  */
 
 export interface Retailer {

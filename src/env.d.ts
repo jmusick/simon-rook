@@ -1,8 +1,9 @@
 interface ImportMetaEnv {
 	/**
-	 * Cloudflare Turnstile site key — public by design, but environment-supplied
-	 * so it can differ per deployment. When unset, the Contact page omits the
-	 * form entirely rather than shipping one with no spam protection.
+	 * Cloudflare Turnstile site key override — public by design. When unset, the
+	 * committed TURNSTILE_SITE_KEY in src/config/site.ts applies. Only a build
+	 * with no key at all omits the form (showing the inbox address instead)
+	 * rather than shipping one with no spam protection.
 	 */
 	readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
 }

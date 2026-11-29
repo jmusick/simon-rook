@@ -17,9 +17,10 @@ export const SITE_TAGLINE = "Practical philosophy for people who think too much.
 /**
  * Google Analytics 4 measurement ID.
  *
- * Set to null to remove analytics from the site entirely — Layout.astro emits
- * nothing when it's unset. The tag is also skipped in `astro dev` so local
- * page views don't land in the property; see Layout.astro.
+ * Set to null to remove analytics from the site entirely — Layout.astro then
+ * renders no consent banner and the footer drops its "Cookie choices" link.
+ * The tag itself is loaded only by CookieConsent.astro after Accept, and never
+ * in `astro dev` (see ANALYTICS_ID below).
  *
  * This is third-party tracking, so src/pages/privacy-policy.astro describes it.
  * Changing or removing it means updating that page in the same commit.

@@ -131,7 +131,7 @@ hardcoded to port 4321 — don't remove it (see README).
   rather than writing steps. Shared workflows and actions are pinned to full
   commit SHAs with the tag as a comment (Dependabot's `github-actions`
   ecosystem bumps them); workflow permissions stay `contents: read`.
-- Intended `main` ruleset: require the `CI gate` status check, block force-push
+- The `main` ruleset (`main-verification-gate`, active): require the `CI gate` status check, block force-push
   and deletion, no required reviews (sole maintainer). Repository admins are a
   deliberate bypass actor so release commits can be pushed straight to `main`
   and emergencies can be handled. Recovery from a bad deploy: roll back to a
