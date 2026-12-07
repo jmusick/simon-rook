@@ -7,7 +7,8 @@ interface Props {
 	active?: "home" | "books" | "about" | "contact";
 }
 
-const { active = "home" } = Astro.props;
+// No default: pages outside the nav (privacy policy, 404) highlight nothing.
+const { active } = Astro.props;
 ---
 
 <header class="site-head">
