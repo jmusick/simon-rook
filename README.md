@@ -200,9 +200,10 @@ Overthinkers* so the site and the book read as one object:
 | --- | --- | --- |
 | `--night` | `#0a1120` | Page field |
 | `--surface` | `#131d30` | Panels, cards |
-| `--bronze` | `#c08b4f` | Accent, rules, primary button |
+| `--bronze` | `#c08b4f` | Accent, primary button |
 | `--bone-1` | `#f2ece1` | Primary text |
 | `--marble` | `#d8d2c6` | Statue-tone neutral |
+| `--control-border` | `#64728c` | Edges of inputs and outlined buttons; keep it at 3:1 or more on every surface |
 
 Type: **Oswald** (condensed sans) for display, echoing the cover title;
 **Source Serif 4** for reading copy, echoing the cover subtitle; **Inter** for

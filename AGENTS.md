@@ -208,12 +208,14 @@ CSP, `no-store`). Keep its HSTS and Referrer-Policy values in step with
 `_headers`.
 
 The CSP allows exactly Turnstile, Cloudflare Web Analytics and GA; `font-src`
-and `style-src` are `'self'`. A new third-party origin must be added in the same
+is `'self'` and `style-src` is `'self'` plus `'unsafe-inline'`, with no
+third-party origins. A new third-party origin must be added in the same
 change or it's silently blocked. Web Analytics is injected at the edge by a
 zone setting (not in the source, absent on `*.pages.dev`) and is cookieless, so
 it runs outside the consent banner. GA loads only after Accept, so test by
 accepting and watching the console. `'unsafe-inline'` covers the consent
-script, JSON-LD and `style=""`.
+script, JSON-LD, the small `<style>` blocks Astro inlines into each page, and
+`style=""`.
 
 ## SEO
 
