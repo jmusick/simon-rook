@@ -83,6 +83,14 @@ const structuredData = {
 	</Fragment>
 	<div class="page">
 		<div class="book-layout">
+			<div class="book-head">
+				{book.available
+					? <span class="badge">Available now</span>
+					: <span class="badge badge-neutral">Coming soon</span>}
+				<h1 class="book-title" style="margin-top: var(--space-4);">{book.title}</h1>
+				<p class="book-subtitle" style="margin-top: var(--space-4);">{book.subtitle}</p>
+			</div>
+
 			<aside class="book-aside">
 				<div class="book-cover">
 					<Image
@@ -122,14 +130,6 @@ const structuredData = {
 			</aside>
 
 			<div class="book-main">
-				<div>
-					{book.available
-						? <span class="badge">Available now</span>
-						: <span class="badge badge-neutral">Coming soon</span>}
-					<h1 class="book-title" style="margin-top: var(--space-4);">{book.title}</h1>
-					<p class="book-subtitle" style="margin-top: var(--space-4);">{book.subtitle}</p>
-				</div>
-
 				<div class="prose">
 					{book.description.map((para, i) => (
 						<p class={i === 0 ? "lede" : undefined}>{para}</p>

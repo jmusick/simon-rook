@@ -37,8 +37,6 @@ const functionUnavailable = import.meta.env.DEV;
 	active="contact"
 >
 	<div class="page page-narrow">
-		<span class="eyebrow">Contact</span>
-		<hr class="rule-short" />
 		<h1>Get in touch</h1>
 
 		<div class="prose" style="margin-top: var(--space-6);">
@@ -282,9 +280,6 @@ const functionUnavailable = import.meta.env.DEV;
 	.field .optional {
 		color: var(--text-tertiary);
 		font-weight: 400;
-		font-size: var(--text-micro);
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wide);
 		margin-left: var(--space-2);
 	}
 
@@ -300,7 +295,7 @@ const functionUnavailable = import.meta.env.DEV;
 		font-size: var(--text-body);
 		color: var(--text-primary);
 		background: var(--night-2);
-		border: 1px solid var(--border-hairline);
+		border: 1px solid var(--border-control);
 		border-radius: var(--radius-sm);
 		padding: var(--space-3) var(--space-4);
 		width: 100%;
@@ -313,9 +308,9 @@ const functionUnavailable = import.meta.env.DEV;
 		line-height: 1.6;
 	}
 
+	/* The site-wide :focus-visible outline still draws; the border joins it. */
 	.field input:focus-visible,
 	.field textarea:focus-visible {
-		outline: none;
 		border-color: var(--bronze);
 	}
 
@@ -343,7 +338,7 @@ const functionUnavailable = import.meta.env.DEV;
 		font-size: var(--text-micro);
 		line-height: 1.6;
 		color: var(--text-tertiary);
-		border-left: 2px solid var(--bronze-dim);
+		border-left: 1px solid var(--bronze-dim);
 		padding-left: var(--space-3);
 		margin: 0;
 	}

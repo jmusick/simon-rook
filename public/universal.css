@@ -103,6 +103,10 @@
 	--surface: #131d30;
 	--surface-2: #1a2740;
 	--surface-border: #26344d;
+	/* Edges of inputs and outlined buttons. Must stay >= 3:1 against every
+	   surface a control sits on, --surface-2 (#1a2740) included: 3.07:1 there.
+	   --surface-border is for decorative dividers only. */
+	--control-border: #64728c;
 	--bone-1: #f2ece1;
 	--bone-2: #b4becd;
 	/* Tertiary text. Must stay >= 4.5:1 on --surface (#131d30), the panel the
@@ -117,6 +121,7 @@
 	--bg-surface: var(--surface);
 	--bg-surface-raised: var(--surface-2);
 	--border-hairline: var(--surface-border);
+	--border-control: var(--control-border);
 	--text-primary: var(--bone-1);
 	--text-secondary: var(--bone-2);
 	--text-tertiary: var(--bone-3);
@@ -132,7 +137,7 @@
 	--font-body: "Source Serif 4", Georgia, serif;
 	--font-ui: "Inter", system-ui, sans-serif;
 
-	--text-display-1: clamp(44px, 6.5vw, 84px);
+	--text-display-1: clamp(56px, 8vw, 112px);
 	--text-display-2: clamp(32px, 4.5vw, 56px);
 	--text-h1: clamp(30px, 4vw, 44px);
 	--text-h2: clamp(24px, 3vw, 32px);
@@ -173,10 +178,8 @@
 	--radius-lg: 12px;
 	--radius-pill: 999px;
 
-	--shadow-card: 0 14px 40px rgba(0, 0, 0, 0.5);
 	--shadow-book: 0 24px 60px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(242, 236, 225, 0.06);
 
-	--blur-glass: blur(14px);
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 	--duration-fast: 120ms;
 	--duration-base: 220ms;
@@ -196,6 +199,13 @@ body {
 
 html {
 	scroll-behavior: smooth;
+	color-scheme: dark;
+	scrollbar-color: var(--surface-border) var(--night);
+}
+
+::selection {
+	background: var(--bronze);
+	color: var(--night);
 }
 
 body {
@@ -205,12 +215,6 @@ body {
 	line-height: var(--lh-body);
 	color: var(--text-secondary);
 	background-color: var(--bg-page);
-	background-image:
-		radial-gradient(ellipse at 78% -5%, rgba(192, 139, 79, 0.12) 0%, transparent 55%),
-		radial-gradient(ellipse at 5% 90%, rgba(26, 39, 64, 0.55) 0%, transparent 55%);
-	background-attachment: fixed;
-	background-repeat: no-repeat;
-	background-size: cover;
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -223,6 +227,7 @@ h3 {
 	color: var(--text-primary);
 	letter-spacing: var(--tracking-tight);
 	margin: 0;
+	text-wrap: balance;
 }
 
 h1 {
@@ -240,6 +245,7 @@ h3 {
 
 p {
 	margin: 0;
+	text-wrap: pretty;
 }
 
 a {
@@ -250,6 +256,16 @@ a {
 
 a:hover {
 	color: var(--bone-1);
+}
+
+/* Links inside running text are only a hue away from it (1.14:1 against
+   --bone-2), so colour can't be what identifies them (WCAG 1.4.1). Only
+   unclassed anchors in sentences: buttons, cards and icon links keep their
+   own treatment. */
+main :is(p, li) a:not([class]) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
 }
 
 img {
@@ -286,9 +302,7 @@ img {
 	z-index: 100;
 	width: 100%;
 	border-bottom: 1px solid var(--border-hairline);
-	background: rgba(10, 17, 32, 0.85);
-	backdrop-filter: var(--blur-glass);
-	-webkit-backdrop-filter: var(--blur-glass);
+	background: var(--night);
 }
 
 .site-head-inner {
@@ -357,7 +371,10 @@ img {
 	letter-spacing: var(--tracking-widest);
 	text-transform: uppercase;
 	color: var(--bone-3);
-	padding: var(--space-2) var(--space-3);
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 var(--space-3);
 	border-bottom: 2px solid transparent;
 	transition: color var(--duration-base) var(--ease-out),
 		border-color var(--duration-base) var(--ease-out);
@@ -377,11 +394,11 @@ img {
 	position: relative;
 	align-items: center;
 	justify-content: center;
-	width: 42px;
-	height: 42px;
+	width: 44px;
+	height: 44px;
 	margin-left: auto;
 	flex-shrink: 0;
-	border: 1px solid var(--border-hairline);
+	border: 1px solid var(--border-control);
 	border-radius: var(--radius-sm);
 	background: transparent;
 	color: var(--bone-2);
@@ -419,8 +436,8 @@ img {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 38px;
-	height: 38px;
+	width: 44px;
+	height: 44px;
 	border-radius: var(--radius-sm);
 	border: 1px solid var(--border-hairline);
 	color: var(--bone-2);
@@ -429,8 +446,8 @@ img {
 }
 
 .social-link svg {
-	width: 17px;
-	height: 17px;
+	width: 18px;
+	height: 18px;
 }
 
 .social-link:hover {
@@ -480,33 +497,37 @@ img {
 	color: var(--night);
 }
 
-.btn-primary:hover {
-	background: var(--bronze-bright);
-	color: var(--night);
-	transform: translateY(-1px);
-}
-
 .btn-secondary {
 	background: transparent;
 	color: var(--bone-1);
 	box-shadow: inset 0 0 0 1px var(--bronze-dim);
 }
 
-.btn-secondary:hover {
-	color: var(--bone-1);
-	box-shadow: inset 0 0 0 1px var(--bronze);
-	transform: translateY(-1px);
-}
-
 .btn-ghost {
 	background: transparent;
 	color: var(--bone-2);
-	box-shadow: inset 0 0 0 1px var(--border-hairline);
+	box-shadow: inset 0 0 0 1px var(--border-control);
 }
 
-.btn-ghost:hover {
-	color: var(--bone-1);
-	box-shadow: inset 0 0 0 1px var(--bone-3);
+/* Behind (hover: hover) so a tap on a touch screen doesn't leave a button
+   stuck in its lifted state. */
+@media (hover: hover) {
+	.btn-primary:hover {
+		background: var(--bronze-bright);
+		color: var(--night);
+		transform: translateY(-1px);
+	}
+
+	.btn-secondary:hover {
+		color: var(--bone-1);
+		box-shadow: inset 0 0 0 1px var(--bronze);
+		transform: translateY(-1px);
+	}
+
+	.btn-ghost:hover {
+		color: var(--bone-1);
+		box-shadow: inset 0 0 0 1px var(--bone-2);
+	}
 }
 
 .btn[aria-disabled="true"] {
@@ -556,16 +577,6 @@ img {
 	margin-top: var(--space-7);
 }
 
-.eyebrow {
-	display: block;
-	font-family: var(--font-ui);
-	font-size: var(--text-micro);
-	font-weight: 600;
-	letter-spacing: var(--tracking-widest);
-	text-transform: uppercase;
-	color: var(--bronze);
-}
-
 .lede {
 	font-size: var(--text-body-lg);
 	line-height: 1.6;
@@ -599,21 +610,19 @@ img {
 	padding: clamp(20px, 3vw, 32px);
 }
 
-.rule {
-	height: 1px;
-	border: 0;
-	margin: var(--space-7) 0;
-	background: linear-gradient(90deg, var(--bronze-dim), transparent 70%);
-	opacity: 0.7;
+/* Page heading block: the h1 and an optional line under it (the privacy
+   policy's date). Replaces the old label-and-rule opener. */
+.page-head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
 }
 
-.rule-short {
-	width: 80px;
-	height: 2px;
-	border: 0;
-	margin: var(--space-5) 0;
-	background: var(--bronze);
-	opacity: 0.9;
+.page-meta {
+	font-family: var(--font-ui);
+	font-size: var(--text-body-sm);
+	color: var(--text-tertiary);
+	font-variant-numeric: tabular-nums;
 }
 
 /* ── Hero ────────────────────────────────────── */
@@ -622,6 +631,7 @@ img {
 	position: relative;
 	border-bottom: 1px solid var(--border-hairline);
 	overflow: hidden;
+	background: radial-gradient(ellipse at 78% -5%, rgba(192, 139, 79, 0.12) 0%, transparent 55%);
 }
 
 .hero-inner {
@@ -687,9 +697,11 @@ img {
 	height: auto;
 }
 
-a.book-cover:hover {
-	transform: translateY(-6px);
-	box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(242, 236, 225, 0.1);
+@media (hover: hover) {
+	a.book-cover:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(242, 236, 225, 0.1);
+	}
 }
 
 /* ── Book detail layout ──────────────────────── */
@@ -697,11 +709,22 @@ a.book-cover:hover {
 .book-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-	gap: clamp(28px, 5vw, 64px);
+	grid-template-areas:
+		"aside head"
+		"aside main";
+	column-gap: clamp(28px, 5vw, 64px);
+	row-gap: var(--space-6);
 	align-items: start;
 }
 
+/* Title block, split from .book-main so phones can put it above the cover. */
+.book-head {
+	grid-area: head;
+	max-width: var(--measure);
+}
+
 .book-aside {
+	grid-area: aside;
 	position: sticky;
 	top: 112px;
 	display: flex;
@@ -710,6 +733,7 @@ a.book-cover:hover {
 }
 
 .book-main {
+	grid-area: main;
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-6);
@@ -732,6 +756,33 @@ a.book-cover:hover {
 	font-style: italic;
 	color: var(--bronze-bright);
 	line-height: 1.5;
+}
+
+/* ── Home: book section ──────────────────────── */
+
+.home-book {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: var(--space-7) clamp(32px, 6vw, 96px);
+	align-items: start;
+}
+
+.home-book-intro {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-5);
+}
+
+.home-book-intro .book-subtitle {
+	margin-top: calc(var(--space-3) * -1);
+}
+
+.home-book-promises {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	padding-top: var(--space-2);
 }
 
 /* ── Detail list (book metadata) ─────────────── */
@@ -868,7 +919,8 @@ a.book-cover:hover {
 	max-width: var(--measure);
 }
 
-.book-card-title {
+.book-card-title,
+.book-heading {
 	font-family: var(--font-display);
 	font-size: var(--text-h2);
 	font-weight: 400;
@@ -889,18 +941,17 @@ a.book-cover:hover {
 
 .pullquote {
 	margin: 0;
-	padding-left: var(--space-5);
-	border-left: 2px solid var(--bronze);
-	font-size: var(--text-body-lg);
+	font-size: clamp(26px, 3vw, 38px);
 	font-style: italic;
 	color: var(--bone-1);
-	line-height: 1.55;
-	max-width: 52ch;
+	line-height: 1.32;
+	max-width: 36ch;
+	text-wrap: balance;
 }
 
 .pullquote cite {
 	display: block;
-	margin-top: var(--space-3);
+	margin-top: var(--space-5);
 	font-family: var(--font-ui);
 	font-size: var(--text-micro);
 	font-style: normal;
@@ -919,7 +970,6 @@ a.book-cover:hover {
 	align-items: start;
 	background: rgba(26, 39, 64, 0.45);
 	border: 1px solid var(--border-hairline);
-	border-left: 2px solid var(--bronze-dim);
 	border-radius: var(--radius-sm);
 	padding: var(--space-5);
 	font-size: var(--text-body-sm);
@@ -980,7 +1030,7 @@ a.book-cover:hover {
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: flex-end;
-	gap: var(--space-2) var(--space-3);
+	gap: var(--space-2) var(--space-5);
 	font-size: var(--text-micro);
 	text-align: right;
 }
@@ -992,13 +1042,13 @@ a.book-cover:hover {
 	border: 0;
 	padding: 0;
 	font: inherit;
-	color: var(--link);
+	color: var(--bone-2);
 	cursor: pointer;
 	transition: color var(--duration-fast) var(--ease-out);
 }
 
 .footer-link-button:hover {
-	color: var(--link-hover);
+	color: var(--bronze-bright);
 }
 
 /* Same idea inside body copy — reads as a link, acts as a control. */
@@ -1019,10 +1069,6 @@ a.book-cover:hover {
 /* ── Responsive ──────────────────────────────── */
 
 @media (max-width: 900px) {
-	body {
-		background-attachment: scroll;
-	}
-
 	.hero-inner {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1033,8 +1079,16 @@ a.book-cover:hover {
 	}
 
 	.book-layout,
-	.book-card {
+	.book-card,
+	.home-book {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.book-layout {
+		grid-template-areas:
+			"head"
+			"aside"
+			"main";
 	}
 
 	.book-aside {
@@ -1054,23 +1108,21 @@ a.book-cover:hover {
 		display: flex;
 	}
 
+	/* Closed means display: none, not a collapsed height, so the links leave
+	   the tab order and the accessibility tree along with the screen. */
 	.site-head-right {
 		order: 3;
 		width: 100%;
 		flex-direction: column;
 		align-items: stretch;
 		margin-left: 0;
-		max-height: 0;
-		overflow: hidden;
-		opacity: 0;
-		transition: max-height var(--duration-slow) var(--ease-out),
-			opacity var(--duration-base) var(--ease-out);
+		display: none;
 	}
 
 	.site-head-right.is-open {
-		max-height: 32rem;
-		opacity: 1;
+		display: flex;
 		padding-bottom: var(--space-3);
+		animation: menu-in var(--duration-base) var(--ease-out);
 	}
 
 	.site-nav {
@@ -1107,6 +1159,13 @@ a.book-cover:hover {
 	.footer-legal {
 		justify-content: center;
 		text-align: center;
+	}
+}
+
+@keyframes menu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
 	}
 }
 
