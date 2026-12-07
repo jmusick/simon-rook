@@ -212,8 +212,10 @@ UI chrome (nav, buttons, labels). All three are self-hosted from
 licenses alongside), declared at the top of `universal.css`.
 
 All tokens and component rules are in
-[public/universal.css](public/universal.css). There is no CSS framework and no
-build step for styles.
+[src/styles/universal.css](src/styles/universal.css). There is no CSS
+framework. `Layout.astro` imports the file, so the build emits it under a
+content-hashed `/_astro/` name; keep it out of `public/`, where a fixed URL let
+browsers pair new HTML with a stale cached stylesheet after a deploy.
 
 ## Content status
 

@@ -2,6 +2,9 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import CookieConsent from "../components/CookieConsent.astro";
+// Imported, not linked from public/, so the build emits it under a content-hashed
+// /_astro/ name: a fixed URL let browsers pair new HTML with a stale cached copy.
+import "../styles/universal.css";
 import { ANALYTICS_ID, GA_MEASUREMENT_ID, SITE_NAME, SITE_URL, X_HANDLE } from "../config/site";
 
 interface Props {
@@ -50,7 +53,6 @@ const showConsentBanner = GA_MEASUREMENT_ID !== null;
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="stylesheet" href="/universal.css" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />

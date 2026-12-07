@@ -41,7 +41,9 @@ say so rather than fabricating.
   on 6 because `astro check` refuses 7; don't bump it until Astro supports it. No UI framework —
   components are `.astro` files with inline `<style>`/`<script>`.
 - Hand-written CSS; design tokens live in
-  [public/universal.css](public/universal.css) (palette and fonts: see README).
+  [src/styles/universal.css](src/styles/universal.css) (palette and fonts: see
+  README), imported by `Layout.astro` so it ships with a content-hashed name.
+  Don't move it back to `public/`: a fixed URL served stale CSS after deploys.
   Fonts are self-hosted in `public/fonts/` — no font CDN.
 - Icons via `astro-icon` + `@iconify-json/simple-icons` / `lucide`. The build
   warns that `src/icons` doesn't exist; that's harmless.
@@ -214,7 +216,7 @@ change or it's silently blocked. Web Analytics is injected at the edge by a
 zone setting (not in the source, absent on `*.pages.dev`) and is cookieless, so
 it runs outside the consent banner. GA loads only after Accept, so test by
 accepting and watching the console. `'unsafe-inline'` covers the consent
-script, JSON-LD, the small `<style>` blocks Astro inlines into each page, and
+script, JSON-LD, the small `<style>` blocks Astro inlines into some pages, and
 `style=""`.
 
 ## SEO
